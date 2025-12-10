@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Vue - Operaciones</title>
+</head>
+<body>
+
+  <div id="app">
+    <h1>Números</h1>
+    <p>Introduce dos números:</p>
+
+    <p>Numero 1 : <input v-model.number="num1" type="number"></p>
+    <p>Numero 2 : <input v-model.number="num2" type="number"></p>
+
+    <p>
+      Elige la operación: 
+      <select v-model="operacion">
+        <option value="suma">Suma</option>
+        <option value="resta">Resta</option>
+        <option value="multiplicacion">Multiplicación</option>
+        <option value="division">División</option>
+        <option value="max">Mayor</option>
+        <option value="min">Menor</option>
+        <option value="igual">¿Son iguales?</option>
+      </select>
+    </p>
+
+    <h3>Resultado: {{ resultado }}</h3>
+
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+  <script>
+    Vue.createApp({
+      data() {
+        return {
+          num1: 0,
+          num2: 0,
+          operacion: "suma"
+        }
+      },
+      computed: {
+        resultado() {
+          switch (this.operacion) {
+            case "suma":
+              return this.num1 + this.num2;
+            case "resta":
+              return this.num1 - this.num2;
+            case "multiplicacion":
+              return this.num1 * this.num2;
+            case "division":
+              return this.num2 !== 0 ? this.num1 / this.num2 : "No se puede dividir por 0";
+            case "max":
+              return Math.max(this.num1, this.num2);
+            case "min":
+              return Math.min(this.num1, this.num2);
+            case "igual":
+              return this.num1 === this.num2 ? "Son iguales" : "No son iguales";
+          }
+        }
+      }
+    }).mount('#app')
+  </script>
+
+</body>
+</html>
